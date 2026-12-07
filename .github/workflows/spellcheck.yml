@@ -33,9 +33,12 @@ jobs:
             ${{ env.CONFIG_URL }}/extra-en-dict.txt
             ${{ env.CONFIG_URL }}/contribs-dict.txt
 
+      - name: Fetch Russian dictionary for the fork's guides
+        run: curl --fail --silent --show-error --location https://unpkg.com/@cspell/dict-ru_ru@2.3.4/ru_ru.trie.gz -o ru_ru.trie.gz
+
       - name: Run cspell
         uses: streetsidesoftware/cspell-action@v8
         with:
           files: '**' # needed as workaround for non-incremental runs (overrides in config still work ok)
-          config: "cspell.json"
+          config: "cspell.fork.json"
           incremental_files_only: ${{ github.event_name != 'workflow_dispatch' }}

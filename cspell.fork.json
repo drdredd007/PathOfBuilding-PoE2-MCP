@@ -1,0 +1,20 @@
+{
+  "version": "0.2",
+  "import": ["./cspell.json"],
+  "ignorePaths": ["mcp/web/licenses/*.txt"],
+  "dictionaryDefinitions": [
+    { "name": "russian", "path": "./ru_ru.trie.gz" }
+  ],
+  "overrides": [
+    { "filename": ["AGENTS.md", "README.md", "**/*.ru.md"], "dictionaries": ["russian"] }
+  ],
+  "words": [
+    "altchars", "compresslevel", "contribs", "decompressobj", "Earthrend", "joff",
+    "LASTEXITCODE", "LOCALAPPDATA", "luautf", "modelcontextprotocol",
+    "pathofbuilding", "pathofbuildingcommunity", "WINDIR",
+    "Ориата", "баффов", "билд", "билдами", "билдах", "билдом", "билды",
+    "двуручник", "коммита", "мечевую", "мечевых", "мобами", "неогранённые",
+    "несохранённым", "пересобирает", "предрелизным", "релизном", "релизных",
+    "форка", "элементальном"
+  ]
+}

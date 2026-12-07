@@ -1,5 +1,7 @@
 # PoB 2 MCP for Windows
 
+For ChatGPT Web, a remote Linux agent or an offline calculation bundle, see the [web calculator guide](web/README.ru.md).
+
 The bridge reads the build that is open in Path of Building, including unsaved edits. A separate, reusable LuaJIT process calculates exported builds with the same PoB engine. Codex connects through local MCP over stdio. The GUI receives requests in its own per-process directory under the current Windows user's LocalAppData.
 
 ## Install

@@ -29,7 +29,9 @@ jobs:
         working-directory: mcp
       - run: |
           python3 mcp/web/build_bundle.py "$RUNNER_TEMP/pob2-agent-linux-x64.zip"
-          python3 -m zipfile -e "$RUNNER_TEMP/pob2-agent-linux-x64.zip" "$RUNNER_TEMP/pob-web"
+          python3 -m zipfile -e "$RUNNER_TEMP/pob2-agent-linux-x64.zip" "$RUNNER_TEMP/rebuilt"
+          python3 -m zipfile -e mcp/web/downloads/pob2-agent-linux-x64.zip "$RUNNER_TEMP/pob-web"
+          diff -qr "$RUNNER_TEMP/rebuilt" "$RUNNER_TEMP/pob-web"
           export POB_WEB_BUNDLE="$RUNNER_TEMP/pob-web"
           python3 "$POB_WEB_BUNDLE/pob.py" --example fireball
           node mcp/web/test.cjs

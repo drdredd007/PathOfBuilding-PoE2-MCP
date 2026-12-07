@@ -84,8 +84,8 @@ def calculate(request):
                 or ("enabled" in edit and type(edit["enabled"]) is not bool)):
             raise ValueError("Invalid gem edit")
     root = runtime()
-    env = os.environ.copy()
-    env.pop("CI", None)
+    inherited = ("SystemRoot", "WINDIR", "TEMP", "TMP", "TMPDIR", "PATH", "LANG", "LC_ALL")
+    env = {key: os.environ[key] for key in inherited if key in os.environ}
     if os.name == "nt":
         command = [str(root / "MCP" / "BatchHost.exe")]
     else:
@@ -99,9 +99,9 @@ def calculate(request):
         command = [str(loader), "--library-path", str(native), str(native / "luajit"),
                    "-joff", "MCP/Batch.lua"]
         env["LUA_CPATH"] = str(native / "?.so")
-        env.pop("LUA_INIT", None)
     with tempfile.TemporaryDirectory(prefix="pob2-cloud-") as profile:
         env["POB_MCP_PROFILE"] = profile
+        env["HOME"] = profile
         job = json.dumps({"xml": xml, "edits": edits}, ensure_ascii=False).encode("utf-8") + b"\n"
         process = subprocess.run(command, input=job, cwd=root, env=env, capture_output=True, timeout=70)
     if process.returncode:

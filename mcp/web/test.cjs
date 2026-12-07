@@ -41,9 +41,11 @@ async function main() {
     assert.deepEqual(full.warnings, []);
     const xml = fs.readFileSync(path.join(__dirname, "../test/fireball.xml"), "utf8");
     const baseline = full.build.stats.CombinedDPS;
+    if (info.pobVersion === "0.23.1") assert(Math.abs(baseline - 88.166823625934) < 0.00001);
     const change = {group:1, slot:2, expectedName:"Controlled Destruction", name:"Considered Casting"};
     const changed = await read("analyze_build", {xml, edits:[change]});
     assert(baseline > 0 && changed.build.stats.CombinedDPS > 0 && changed.build.stats.CombinedDPS !== baseline);
+    if (info.pobVersion === "0.23.1") assert(Math.abs(changed.build.stats.CombinedDPS - 86.452489055159) < 0.00001);
     const exported = await read("analyze_build", {code:deflateSync(xml).toString("base64url")});
     assert.equal(exported.build.stats.CombinedDPS, baseline);
     assert(!exported.build.groups);

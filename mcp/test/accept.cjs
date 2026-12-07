@@ -25,7 +25,11 @@ async function main() {
     assert.equal(before.skill, "Fireball");
     if (mode === "minimized") {
       assert.equal(before.groups[0].gems[1].name, "Considered Casting");
-      console.log("Minimized live GUI", before.groups[0].gems[1].name, before.stats.CombinedDPS);
+      const reverted = JSON.parse(await call("set_gem", {session, revision: before.revision, group: 1, slot: 2,
+        expectedName: "Considered Casting", name: "Controlled Destruction"}));
+      assert.equal(reverted.groups[0].gems[1].name, "Controlled Destruction");
+      assert.notEqual(reverted.stats.CombinedDPS, before.stats.CombinedDPS);
+      console.log("Minimized live read and edit", before.stats.CombinedDPS, "->", reverted.stats.CombinedDPS);
       return;
     }
     const original = before.groups[0].gems[1].name;

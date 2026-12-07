@@ -1,6 +1,14 @@
 -- The broker uses the current user's local directory. Requests are published by rename.
 local ffi = require("ffi")
-ffi.cdef[[unsigned long GetCurrentProcessId(void);]]
+ffi.cdef[[
+	unsigned long GetCurrentProcessId(void);
+	void *GetForegroundWindow(void);
+	unsigned long GetWindowThreadProcessId(void *window, unsigned long *pid);
+	unsigned long MsgWaitForMultipleObjects(unsigned long count, const void *handles, int all, unsigned long timeout, unsigned long wakeMask);
+]]
+local user32 = ffi.load("user32")
+local pid = tonumber(ffi.C.GetCurrentProcessId())
+local foregroundPid = ffi.new("unsigned long[1]")
 local json = require("dkjson")
 local access = LoadModule("MCP/BuildAccess")
 local root = assert(os.getenv("LOCALAPPDATA")) .. "/PoB2-MCP"
@@ -104,6 +112,14 @@ return {
 	poll = function(main)
 		local ok, err = pcall(tick, main)
 		if not ok then ConPrintf("MCP: %s", tostring(err)) end
+	end,
+	waitWhenInactive = function()
+		user32.GetWindowThreadProcessId(user32.GetForegroundWindow(), foregroundPid)
+		if tonumber(foregroundPid[0]) ~= pid then
+			-- A Windows message wakes this wait immediately. Background MCP reads
+			-- are serviced within a quarter second without spinning a render loop.
+			user32.MsgWaitForMultipleObjects(0, nil, 0, 250, 0x04FF)
+		end
 	end,
 	close = function() RemoveDir(dir) end,
 }

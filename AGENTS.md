@@ -1,13 +1,16 @@
-# Расчёты игровых билдов
+# Работа с билдами PoE 2
 
-Готовый калькулятор этого форка и инструкция для агента находятся в ветке [mcp-v0.23.1](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/blob/mcp-v0.23.1/AGENTS.md). Выберите её при создании среды Codex Web. Для уже открытой Linux-среды с доступом к GitHub можно получить пакет отдельно, сохраняя текущий checkout:
+Для вопросов об игровых билдах используйте движок из основной ветки этого форка (`dev`). Сохранённый маршрут Дуэлянта находится в [docs/league-start-1.0-duelist.ru.md](docs/league-start-1.0-duelist.ru.md).
+
+В Linux x86-64 с Python 3.9+ распакуйте калькулятор в рабочий временный каталог. Эти команды работают без установки зависимостей:
 
 ```sh
 POB_DIR="$(mktemp -d)"
-curl --fail --location --silent --show-error https://raw.githubusercontent.com/drdredd007/PathOfBuilding-PoE2-MCP/61c9427f8d4d1f84515ad6d91e702a5f6148dbf4/mcp/web/downloads/pob2-agent-linux-x64.zip --output "$POB_DIR/pob.zip"
-echo "aaeef75787aee1dc79a2a07e8dc72458097c826a33c3375d15f988291699a3e8  $POB_DIR/pob.zip" | sha256sum --check &&
-  python3 -m zipfile -e "$POB_DIR/pob.zip" "$POB_DIR" &&
-  python3 "$POB_DIR/pob.py" --info
+python3 -m zipfile -e mcp/web/downloads/pob2-agent-linux-x64.zip "$POB_DIR"
+python3 "$POB_DIR/pob.py" --info
+python3 "$POB_DIR/pob.py" --example fireball
 ```
 
-Для контрольного расчёта выполните `python3 "$POB_DIR/pob.py" --example fireball`. Для пользовательского экспорта передайте `--xml /path/to/build.xml` или `--code-file /path/to/export.txt`. Сверяйте версию движка, выбранное умение и предупреждения. [План старта Дуэлянта и перехода на мечи](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/blob/mcp-v0.23.1/docs/league-start-1.0-duelist.ru.md).
+Для пользовательского XML передайте `--xml /path/to/build.xml`, для кода экспорта в текстовом файле — `--code-file /path/to/export.txt`. Сначала проверьте выбранное умение, поддерживаемую версию дерева и предупреждения. Для сравнения камней используйте `--all` и `--edits` на одном исходном экспорте. Для сравнения вещей или дерева рассчитайте два XML с одинаковыми условиями боя. В отчёте различайте CombinedDPS выбранного умения и FullDPS включённых групп. Если движок не поддерживает запрошенную версию или умение, укажите ограничение в выводе.
+
+В ChatGPT с подключённым MCP те же операции доступны как `engine_info`, `starter_plan` и `analyze_build`. [Подключение и примеры](mcp/web/README.ru.md).

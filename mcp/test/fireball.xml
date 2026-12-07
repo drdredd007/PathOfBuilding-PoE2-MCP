@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+  <Build level="75" targetVersion="0_1" viewMode="SKILLS" mainSocketGroup="1" characterLevelAutoMode="false"/>
+  <Skills activeSkillSet="1">
+    <SkillSet id="1">
+      <Skill enabled="true" includeInFullDPS="true" mainActiveSkill="1">
+        <Gem nameSpec="Fireball" level="16" quality="0" enabled="true" enableGlobal1="true"/>
+        <Gem nameSpec="Controlled Destruction" level="1" quality="0" enabled="true" enableGlobal1="true"/>
+      </Skill>
+    </SkillSet>
+  </Skills>
+</PathOfBuilding2>

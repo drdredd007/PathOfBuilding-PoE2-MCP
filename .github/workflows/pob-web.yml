@@ -1,0 +1,43 @@
+name: PoB web calculator
+on:
+  push:
+    branches: [dev, mcp-v0.23.1]
+    paths: ['mcp/**', 'src/MCP/**', '.github/workflows/pob-web.yml', 'docs/league-start-1.0-duelist.ru.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/**/*.lua
+            /src/*.lua
+            /runtime/lua/
+            /mcp/
+            /docs/league-start-1.0-duelist.ru.md
+            /manifest.xml
+            /LICENSE.md
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+        working-directory: mcp
+      - run: |
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$(cat mcp/engine-revision)"
+          python3 mcp/web/build_bundle.py "$RUNNER_TEMP/pob2-agent-linux-x64.zip"
+          python3 -m zipfile -e "$RUNNER_TEMP/pob2-agent-linux-x64.zip" "$RUNNER_TEMP/rebuilt"
+          python3 -m zipfile -e mcp/web/downloads/pob2-agent-linux-x64.zip "$RUNNER_TEMP/pob-web"
+          diff -qr "$RUNNER_TEMP/rebuilt" "$RUNNER_TEMP/pob-web"
+          export POB_WEB_BUNDLE="$RUNNER_TEMP/pob-web"
+          python3 "$POB_WEB_BUNDLE/pob.py" --example fireball
+          node mcp/web/test.cjs
+          node mcp/web/test.cjs --http
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pob2-agent-linux-x64
+          path: ${{ runner.temp }}/pob2-agent-linux-x64.zip

@@ -1,4 +1,7 @@
 # Path of Building 2 Community
+
+[План старта PoE 2 1.0 — Дуэлянт с копьём до карт, затем Рыцарь с мечами](docs/league-start-1.0-duelist.ru.md)
+
 ## Welcome to Path of Building 2, an offline build planner for Path of Exile 2!
 
 <p float="middle">

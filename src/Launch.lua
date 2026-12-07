@@ -410,3 +410,6 @@ function launch:DrawPopup(r, g, b, fmt, ...)
 	DrawImage(nil, ox + 4, oy + 4, w - 8, h - 8)
 	DrawString(0, oy + 10, "CENTER", 20, "VAR", txt)
 end
+
+-- PoB2 MCP portable entry
+if jit.os == "Windows" and not POB_HEADLESS then LoadModule("MCP/Attach") end

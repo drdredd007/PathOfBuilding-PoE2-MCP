@@ -183,6 +183,10 @@ function require(name)
 end
 
 
+POB_HEADLESS = true
+local configureHost = ...
+if type(configureHost) == "function" then configureHost() end
+
 dofile("Launch.lua")
 
 -- Prevents loading of ModCache
@@ -195,6 +199,7 @@ runCallback("OnFrame") -- Need at least one frame for everything to initialise
 
 if mainObject.promptMsg then
 	-- Something went wrong during startup
+	if type(configureHost) == "function" then error(mainObject.promptMsg) end
 	print(mainObject.promptMsg)
 	io.read("*l")
 	return

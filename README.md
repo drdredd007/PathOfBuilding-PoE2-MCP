@@ -1,4 +1,9 @@
 # Path of Building 2 Community
+
+## Инструменты этого форка
+
+[План лиги 1.0 — Дуэлянт с копьём до карт, затем Рыцарь с мечами](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/blob/mcp-v0.23.1/docs/league-start-1.0-duelist.ru.md) · [Калькулятор для ChatGPT Web и подключение MCP](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/blob/mcp-v0.23.1/mcp/web/README.ru.md)
+
 ## Welcome to Path of Building 2, an offline build planner for Path of Exile 2!
 
 <p float="middle">

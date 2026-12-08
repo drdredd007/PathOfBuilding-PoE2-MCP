@@ -2,9 +2,9 @@
 <PoBVersion>
 	<Version number="0.23.1" />
 	<Source part="default" url="https://raw.githubusercontent.com/drdredd007/PathOfBuilding-PoE2-MCP/pob-updates/" />
-	<Source part="runtime" platform="win32" url="https://raw.githubusercontent.com/drdredd007/PathOfBuilding-PoE2-MCP/a51afac293b682402de353ee87b345f2142f8ba6/runtime/" />
-	<Source part="program" url="https://raw.githubusercontent.com/drdredd007/PathOfBuilding-PoE2-MCP/a51afac293b682402de353ee87b345f2142f8ba6/src/" />
-	<Source part="tree" url="https://raw.githubusercontent.com/drdredd007/PathOfBuilding-PoE2-MCP/a51afac293b682402de353ee87b345f2142f8ba6/src/" />
+	<Source part="runtime" platform="win32" url="https://raw.githubusercontent.com/drdredd007/PathOfBuilding-PoE2-MCP/2d719b7e8e9fe2bf98fd352acfca114c18c076a4/runtime/" />
+	<Source part="program" url="https://raw.githubusercontent.com/drdredd007/PathOfBuilding-PoE2-MCP/2d719b7e8e9fe2bf98fd352acfca114c18c076a4/src/" />
+	<Source part="tree" url="https://raw.githubusercontent.com/drdredd007/PathOfBuilding-PoE2-MCP/2d719b7e8e9fe2bf98fd352acfca114c18c076a4/src/" />
 	<File name="changelog.txt" part="default" sha1="da938d11123c5cdbe4c92fe43addfe1323375972" />
 	<File name="help.txt" part="default" sha1="eb788d20352333fad99bcf6092306f0c3bca3122" />
 	<File name="LICENSE.md" part="default" sha1="e81bd01e60cdf8646f3308ec71fa0e8e638d544e" />
@@ -1711,4 +1711,4 @@
 	<File name="TreeData/legion/skills-additional-3.jpg" part="tree" sha1="b98c0a2b9ac6dd585450789e2b53437e246592bf" />
 	<File name="TreeData/legion/skills-additional-disabled-3.jpg" part="tree" sha1="988e3d5a1b489fb8ae4eb3647f32fec689c6eddb" />
 	<File name="TreeData/legion/tree-legion.lua" part="tree" sha1="3b57c9eae4553c66407b8ce4981aca5c06c7ad92" />
-<File name="MCP/HeadlessWrapper.lua" part="default" sha1="edc5167d3ecf1e327897de80c7c0fa7ebf3c6566" /><File name="_SimpleGraphic.def.lua" part="default" sha1="39415077d4c99791384ed1e7c003207b18f4ecbc" /><File name="PoB MCP.cmd" part="default" sha1="3183e5b426a239fac58e20a140a6fd2dd3c4fd8b" /><File name="MCP/server.cjs" part="default" sha1="b103601c8d9c091a3470650d73e66986c07f4ccc" /><File name="MCP/BatchHost.exe" part="default" sha1="1192376028bd69fa80d6e9de692ab8026c4f1bbe" /></PoBVersion>
+<File name="MCP/HeadlessWrapper.lua" part="default" sha1="edc5167d3ecf1e327897de80c7c0fa7ebf3c6566" /><File name="_SimpleGraphic.def.lua" part="default" sha1="39415077d4c99791384ed1e7c003207b18f4ecbc" /><File name="PoB MCP.cmd" part="default" sha1="3183e5b426a239fac58e20a140a6fd2dd3c4fd8b" /><File name="MCP/server.cjs" part="default" sha1="b103601c8d9c091a3470650d73e66986c07f4ccc" /><File name="MCP/BatchHost.exe" part="default" sha1="cfd42bf880c345c1b8f88efc9aa26c99e4f489e4" /></PoBVersion>

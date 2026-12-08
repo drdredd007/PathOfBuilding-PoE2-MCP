@@ -1,0 +1,40 @@
+name: Build PoB 2 for Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build Windows MCP bridge
+        run: ./mcp/build-bridge.ps1
+      - name: Stage portable application
+        run: python mcp/stage-windows.py "$env:RUNNER_TEMP/PoB2-Portable"
+      - name: Calculate a build with the packaged engine
+        shell: pwsh
+        run: |
+          $env:POB_MCP_RUNTIME = "$env:RUNNER_TEMP/PoB2-Portable"
+          $result = python mcp/web/pob.py --xml mcp/test/fireball.xml
+          if ($LASTEXITCODE) { throw 'Packaged engine failed' }
+          $report = $result | ConvertFrom-Json
+          if ($report.build.skill -ne 'Fireball' -or $report.build.stats.CombinedDPS -le 0 -or $report.warnings.Count) {
+            throw "Unexpected calculation: $result"
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PathOfBuilding-PoE2-MCP-Windows-x64
+          path: ${{ runner.temp }}/PoB2-Portable/
+          if-no-files-found: error

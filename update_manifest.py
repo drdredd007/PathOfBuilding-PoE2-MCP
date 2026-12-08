@@ -92,7 +92,9 @@ def create_manifest(version: str | None = None, replace: bool = False) -> None:
         exclude_files = _parse_list_option(config, section, "exclude-files")
         exclude_dirs = _parse_list_option(config, section, "exclude-directories")
         source = pathlib.Path(config[section]["path"])
-        for path in source.glob("**/*.*"):
+        # The default section names individual files in the repository root.
+        pattern = "*.*" if section == "default" else "**/*.*"
+        for path in source.glob(pattern):
             if include_files and not _exclude_file(include_files, path):
                 continue
             if include_dirs and not _exclude_directory(include_dirs, path):

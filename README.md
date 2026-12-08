@@ -4,7 +4,7 @@
 
 [План лиги 1.0 — Дуэлянт с копьём до карт, затем Рыцарь с мечами](docs/league-start-1.0-duelist.ru.md) · [Калькулятор для ChatGPT Web и подключение MCP](mcp/web/README.ru.md)
 
-Сборка программы для Windows x64 запускается после каждого push в `dev`. Откройте [запуски сборки](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/actions?query=workflow%3A%22Build+PoB+2+for+Windows%22+branch%3Adev), скачайте артефакт **PathOfBuilding-PoE2-MCP-Windows-x64**, распакуйте ZIP и запустите **Path of Building-PoE2.exe**. Мост MCP уже включён. Для подключения внешнего клиента нужен Node.js 20+ и путь к `MCP/server.cjs`.
+[Скачать ZIP для Windows x64](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/releases/latest/download/PathOfBuilding-PoE2-MCP-Windows-x64.zip). После успешной сборки из `dev` архив появляется в [Releases этого форка](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/releases). Распакуйте ZIP и запустите **Path of Building-PoE2.exe**. Мост MCP уже включён. Для подключения внешнего клиента нужен Node.js 20+ и путь к `MCP/server.cjs`.
 
 Обновления этой Windows-сборки идут из проверенных коммитов `dev` данного форка. Кнопка **Check for Update** читает [манифест канала](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/blob/pob-updates/manifest.xml). Для перехода со старого пакета скачайте актуальный ZIP и перенесите в него свою папку `Builds`.
 
@@ -17,7 +17,7 @@
 </p>
 
 ## Download
-Head over to the [Releases](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases) page to download the install wizard or portable zip.
+Download the portable Windows x64 ZIP from [this fork’s latest release](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/releases/latest).
 
 ## Features
 * Comprehensive offence + defence calculations:

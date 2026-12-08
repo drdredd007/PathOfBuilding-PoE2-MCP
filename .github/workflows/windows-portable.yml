@@ -11,6 +11,9 @@ jobs:
   portable:
     runs-on: windows-2022
     timeout-minutes: 20
+    outputs:
+      archive-id: ${{ steps.windows.outputs.artifact-id }}
+      archive-digest: ${{ steps.windows.outputs.artifact-digest }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,6 +37,7 @@ jobs:
             throw "Unexpected calculation: $result"
           }
       - uses: actions/upload-artifact@v4
+        id: windows
         with:
           name: PathOfBuilding-PoE2-MCP-Windows-x64
           path: ${{ runner.temp }}/PoB2-Portable/
@@ -49,6 +53,7 @@ jobs:
     if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
     concurrency:
       group: pob-windows-update-feed
@@ -64,6 +69,7 @@ jobs:
           name: windows-update-feed
           path: ${{ runner.temp }}/update-feed
       - name: Publish the verified manifest and bridge files
+        id: feed
         shell: bash
         run: |
           set -euo pipefail
@@ -71,6 +77,7 @@ jobs:
             echo "A newer dev commit is already available."
             exit 0
           fi
+          echo "current=true" >> "$GITHUB_OUTPUT"
           # Create the channel on its first run. Subsequent updates fast-forward it.
           if git ls-remote --exit-code --heads origin refs/heads/pob-updates; then
             git fetch --depth=1 origin refs/heads/pob-updates
@@ -88,3 +95,25 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish Windows update for $GITHUB_SHA"
           git push origin HEAD:refs/heads/pob-updates
+      - name: Publish the Windows ZIP to GitHub Releases
+        if: steps.feed.outputs.current == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ARCHIVE_ID: ${{ needs.portable.outputs.archive-id }}
+          ARCHIVE_DIGEST: ${{ needs.portable.outputs.archive-digest }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=PathOfBuilding-PoE2-MCP-Windows-x64.zip
+          gh api "repos/$GH_REPO/actions/artifacts/$ARCHIVE_ID/zip" > "$archive"
+          echo "${ARCHIVE_DIGEST#sha256:}  $archive" | sha256sum --check
+          tag="dev-${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+          cat > release-notes.md <<EOF
+          Portable Windows x64 build from [${GITHUB_SHA:0:7}]($GITHUB_SERVER_URL/$GH_REPO/commit/$GITHUB_SHA) on the dev branch.
+
+          Extract **$archive** and run **Path of Building-PoE2.exe**. The MCP bridge is included. Updates come from this fork.
+          EOF
+          gh release create "$tag" "$archive" --target "$GITHUB_SHA" --latest \
+            --title "Path of Building 2 MCP · Windows x64 ($tag)" --notes-file release-notes.md

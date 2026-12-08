@@ -29,7 +29,7 @@ For a comparison, read a live XML snapshot with `get_build_data`, then send that
 
 ## Update
 
-The Windows portable app and the installer in this checkout use the fork's `pob-updates` manifest. After a successful Windows build on `dev`, CI publishes that manifest and the compiled bridge files together. Source and runtime downloads point to the exact tested commit in this repository. The built-in updater checks file hashes even when the PoB version number stays the same. To migrate an older installation that still points upstream, extract the latest Windows artifact and copy over your Builds folder.
+The Windows portable app and the installer in this checkout use the fork's `pob-updates` manifest. After a successful Windows build on `dev`, CI publishes that manifest and the compiled bridge files together. Source and runtime downloads point to the exact tested commit in this repository. The built-in updater checks file hashes even when the PoB version number stays the same. To migrate an older installation that still points upstream, extract the [latest Windows release](https://github.com/drdredd007/PathOfBuilding-PoE2-MCP/releases/latest) and copy over your Builds folder.
 
 When bringing a new upstream engine into the fork, update `mcp/engine-revision` separately and rebuild the offline Linux calculator. See the [web calculator guide](web/README.ru.md).
 

@@ -73,10 +73,10 @@ def create_manifest(version: str | None = None, replace: bool = False) -> None:
         logging.critical(f"Manifest configuration file not found in path '{base_path}'")
         return
 
-    base_url = "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{branch}/"
+    base_url = "https://raw.githubusercontent.com/drdredd007/PathOfBuilding-PoE2-MCP/{branch}/"
     parts: list[dict[str, str]] = []
     for part in config.sections():
-        url = base_url + config[part]["path"]
+        url = base_url.replace("{branch}", "pob-updates") if part == "default" else base_url + config[part]["path"]
         url_with_trailing_slash = url if url.endswith("/") else url + "/"
         attributes = (
             {"part": part, "platform": "win32", "url": url_with_trailing_slash}

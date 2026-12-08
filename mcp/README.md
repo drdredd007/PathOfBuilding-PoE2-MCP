@@ -29,7 +29,9 @@ For a comparison, read a live XML snapshot with `get_build_data`, then send that
 
 ## Update
 
-Track releases from [PathOfBuildingCommunity/PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases). Fetch the selected upstream release tag into the fork, integrate the bridge with it, update `mcp/engine-revision` and rebuild the bundle in `dev`. Update the portable runtime to that same release and rerun the installer. The installer checks the versions and the existing launch script before deployment. The standard PoB updater continues to use its official manifest. After an upstream update, the dedicated `PoB MCP.cmd` entry can also load the separate bridge while the ordinary launcher is refreshed.
+The Windows portable app and the installer in this checkout use the fork's `pob-updates` manifest. After a successful Windows build on `dev`, CI publishes that manifest and the compiled bridge files together. Source and runtime downloads point to the exact tested commit in this repository. The built-in updater checks file hashes even when the PoB version number stays the same. To migrate an older installation that still points upstream, extract the latest Windows artifact and copy over your Builds folder.
+
+When bringing a new upstream engine into the fork, update `mcp/engine-revision` separately and rebuild the offline Linux calculator. See the [web calculator guide](web/README.ru.md).
 
 ## Acceptance check
 

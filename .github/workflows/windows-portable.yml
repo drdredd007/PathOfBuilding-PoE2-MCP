@@ -1,0 +1,90 @@
+name: Build PoB 2 for Windows
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build Windows MCP bridge
+        run: ./mcp/build-bridge.ps1
+      - name: Stage portable application
+        run: python mcp/stage-windows.py "$env:RUNNER_TEMP/PoB2-Portable" "$env:RUNNER_TEMP/update-feed"
+      - name: Calculate a build with the packaged engine
+        shell: pwsh
+        run: |
+          $env:POB_MCP_RUNTIME = "$env:RUNNER_TEMP/PoB2-Portable"
+          $result = python mcp/web/pob.py --xml mcp/test/fireball.xml
+          if ($LASTEXITCODE) { throw 'Packaged engine failed' }
+          $report = $result | ConvertFrom-Json
+          if ($report.build.skill -ne 'Fireball' -or $report.build.stats.CombinedDPS -le 0 -or $report.warnings.Count) {
+            throw "Unexpected calculation: $result"
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PathOfBuilding-PoE2-MCP-Windows-x64
+          path: ${{ runner.temp }}/PoB2-Portable/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-update-feed
+          path: ${{ runner.temp }}/update-feed/
+          if-no-files-found: error
+
+  publish-updates:
+    needs: portable
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: pob-windows-update-feed
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          filter: blob:none
+          sparse-checkout: README.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-update-feed
+          path: ${{ runner.temp }}/update-feed
+      - name: Publish the verified manifest and bridge files
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
+            echo "A newer dev commit is already available."
+            exit 0
+          fi
+          # Create the channel on its first run. Subsequent updates fast-forward it.
+          if git ls-remote --exit-code --heads origin refs/heads/pob-updates; then
+            git fetch --depth=1 origin refs/heads/pob-updates
+            git switch -c pob-updates FETCH_HEAD
+          else
+            [[ $? == 2 ]]
+            git switch --orphan pob-updates
+          fi
+          git sparse-checkout disable
+          git rm -rq --ignore-unmatch -- .
+          cp -a "$RUNNER_TEMP/update-feed/." .
+          git add -f -- .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish Windows update for $GITHUB_SHA"
+          git push origin HEAD:refs/heads/pob-updates

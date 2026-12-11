@@ -14,6 +14,7 @@ try {
     $sourceRelease = ([xml](Read-EngineText 'manifest.xml')).PoBVersion.Version.number
     $packagedLaunch = Read-EngineText 'Launch.lua'
     $headlessWrapper = Read-EngineText 'MCP/HeadlessWrapper.lua'
+    $simpleGraphic = Read-EngineText '_SimpleGraphic.def.lua'
 } finally { $archive.Dispose() }
 if ($release -ne $sourceRelease) { throw "Portable version $release differs from packaged version $sourceRelease." }
 $launchSource = $packagedLaunch.Replace("`r`n", "`n").TrimEnd()
@@ -27,6 +28,7 @@ if ($installedLaunch -cne $stockLaunch -and $installedLaunch -cne $launchSource)
 $dest = Join-Path $root 'MCP'
 [IO.Directory]::CreateDirectory($dest) | Out-Null
 [IO.File]::WriteAllText((Join-Path $dest 'HeadlessWrapper.lua'), $headlessWrapper)
+[IO.File]::WriteAllText((Join-Path $root '_SimpleGraphic.def.lua'), $simpleGraphic)
 foreach ($file in 'Batch.lua','BuildAccess.lua','Live.lua','Attach.lua') {
     Copy-Item -LiteralPath (Join-Path $repo "src\MCP\$file") -Destination $dest
 }

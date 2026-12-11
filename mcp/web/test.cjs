@@ -35,11 +35,18 @@ async function main() {
     }
     const info = await read("engine_info");
     assert(info.treeVersions.includes("0_5"));
+    assert(info.treeVersions.includes("1_0"));
     assert.match((await call("starter_plan")).content[0].text, /Twister/);
     const full = await read("analyze_build", {example:"fireball", detail:"all"});
     assert.equal(full.build.skill, "Fireball");
     assert.deepEqual(full.warnings, []);
     const xml = fs.readFileSync(path.join(__dirname, "../test/fireball.xml"), "utf8");
+    const knightTree = '<Tree activeSpec="1"><Spec treeVersion="1_0" classInternalId="3" ascendancyInternalId="Duelist2" nodes="50986" /></Tree>';
+    const knight = await read("analyze_build", {xml:xml.replace("</PathOfBuilding2>", knightTree + "</PathOfBuilding2>")});
+    assert.equal(knight.build.class, "Duelist");
+    assert.equal(knight.build.ascendancy, "Knight");
+    assert.equal(knight.build.skill, "Fireball");
+    assert(knight.build.stats.CombinedDPS > 0);
     const baseline = full.build.stats.CombinedDPS;
     if (info.pobVersion === "0.23.1") assert(Math.abs(baseline - 88.166823625934) < 0.00001);
     const change = {group:1, slot:2, expectedName:"Controlled Destruction", name:"Considered Casting"};

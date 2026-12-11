@@ -42,7 +42,8 @@ def package(output, source, native):
     files = {"pob.py": HERE / "pob.py", "README.md": HERE / "portable.ru.md",
              "starter.md": REPO / "docs/league-start-1.0-duelist.ru.md",
              "fireball.xml": HERE.parent / "test/fireball.xml", "LICENSE.md": source / "LICENSE.md",
-             "engine/MCP/HeadlessWrapper.lua": source / "src/HeadlessWrapper.lua",
+             "engine/MCP/HeadlessWrapper.lua": REPO / "src/HeadlessWrapper.lua",
+             "engine/Launch.lua": REPO / "src/Launch.lua",
              "engine/MCP/Batch.lua": REPO / "src/MCP/Batch.lua",
              "engine/MCP/BuildAccess.lua": REPO / "src/MCP/BuildAccess.lua"}
     for subdir in ("Classes", "Data", "Modules", "TreeData"):
@@ -51,11 +52,11 @@ def package(output, source, native):
             raise ValueError(f"Missing {root}. Use a full checkout of the matching release.")
         for file in root.rglob("*.lua"):
             files["engine/" + file.relative_to(source / "src").as_posix()] = file
-    for name in ("GameVersions.lua", "Launch.lua", "UpdateCheck.lua"):
+    for name in ("GameVersions.lua", "_SimpleGraphic.def.lua", "UpdateCheck.lua"):
         files["engine/" + name] = source / "src" / name
     for file in (source / "runtime/lua").rglob("*.lua"):
         files["engine/lua/" + file.relative_to(source / "runtime/lua").as_posix()] = file
-    for relative in ("engine/lua/dkjson.lua", "engine/Data/Gems.lua", "engine/TreeData/0_5/tree.lua"):
+    for relative in ("engine/lua/dkjson.lua", "engine/Data/Gems.lua", "engine/TreeData/1_0/tree.lua"):
         if relative not in files:
             raise ValueError("Incomplete checkout: missing " + relative)
     for file in (HERE / "licenses").iterdir():
